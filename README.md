@@ -2,6 +2,8 @@
 
 Chrome extension to read warning rows from the OPMS `Attendances` page and prepare a Gmail draft for leave/late confirmation emails.
 
+![OPMS Attendance Mailer preview](assets/readme-preview.svg)
+
 ## Why this approach
 
 - OPMS data is already visible in the browser, so a Chrome extension can scrape the current page without backend work.
@@ -48,7 +50,7 @@ Chrome extension to read warning rows from the OPMS `Attendances` page and prepa
 
 1. Open the OPMS `Working Timesheet > Attendances` page.
 2. Tick the warning rows you want to use.
-3. Click `Preview mail` in the `o_cp_left` toolbar above the table.
+3. Click `Preview mail` above the table.
 4. The extension opens a preview window with only the checked rows.
 5. Review the content and then click `Open Gmail draft`.
 
