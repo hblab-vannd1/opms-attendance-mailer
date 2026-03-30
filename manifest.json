@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "OPMS Attendance Mailer",
+  "version": "0.1.0",
+  "description": "Read OPMS attendance warnings and prepare Gmail drafts for leave/late confirmation emails.",
+  "permissions": ["storage", "tabs", "scripting", "windows"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://opms.insight.hblab.co.jp/*",
+    "https://mail.google.com/*"
+  ],
+  "action": {
+    "default_title": "OPMS Attendance Mailer",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://opms.insight.hblab.co.jp/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

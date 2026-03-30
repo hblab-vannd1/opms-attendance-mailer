@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPMS Attendance Mailer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>OPMS Attendance Mailer</h1>
+        <p class="muted">
+          Mở trang <strong>Attendances</strong> trong OPMS rồi bấm <strong>Load data</strong>.
+        </p>
+
+        <div class="actions">
+          <button id="loadButton" type="button">Load data</button>
+          <button id="composeButton" type="button" class="secondary" disabled>Open Gmail draft</button>
+        </div>
+
+        <p id="status" class="status"></p>
+      </section>
+
+      <details class="panel panel-collapsible">
+        <summary class="section-summary">
+          <span>Cài đặt mail</span>
+          <span class="summary-hint">Thu gọn / mở rộng</span>
+        </summary>
+        <div class="section-content">
+          <div class="grid">
+            <label>
+              Người nhận chính
+              <input id="toEmails" type="text" placeholder="pm@company.com, chamcong@company.com" />
+            </label>
+            <label>
+              Tên người duyệt
+              <input id="approverName" type="text" placeholder="Nguyễn Gia Nghị" />
+            </label>
+            <label>
+              Tên người gửi
+              <input id="senderName" type="text" placeholder="Nguyễn Đăng Vân" />
+            </label>
+            <label>
+              Bộ phận
+              <input id="department" type="text" placeholder="HBU" />
+            </label>
+            <label>
+              Ngưỡng gửi mail
+              <input id="threshold" type="number" min="1" value="2" />
+            </label>
+            <label>
+              Giờ vào chuẩn
+              <input id="scheduleStart" type="time" value="08:00" />
+            </label>
+            <label>
+              Giờ ra chuẩn
+              <input id="scheduleEnd" type="time" value="17:30" />
+            </label>
+            <label class="full">
+              Tiêu đề mail
+              <input id="subjectTemplate" type="text" value="Xác nhận thông tin nghỉ phép {{month}}" />
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel panel-collapsible" open>
+        <summary class="section-summary">
+          <span>Dữ liệu tháng</span>
+          <span class="summary-hint">Thu gọn / mở rộng</span>
+        </summary>
+        <div class="section-content">
+          <div class="month-toolbar">
+            <div>
+              <p class="panel-note">Rà soát từng dòng trước khi tạo mail.</p>
+            </div>
+            <select id="monthSelect"></select>
+          </div>
+          <div id="monthStats" class="month-stats"></div>
+          <div class="month-actions">
+            <p id="summary" class="muted">Chưa có dữ liệu.</p>
+            <div class="inline-actions">
+              <button id="selectAllButton" type="button" class="ghost" disabled>Chọn tất cả</button>
+              <button id="clearAllButton" type="button" class="ghost" disabled>Bỏ chọn</button>
+            </div>
+          </div>
+          <div id="records" class="records"></div>
+        </div>
+      </details>
+
+      <details class="panel panel-collapsible">
+        <summary class="section-summary">
+          <span>Preview</span>
+          <span class="summary-hint">Thu gọn / mở rộng</span>
+        </summary>
+        <div class="section-content">
+          <label>
+            Subject
+            <input id="subjectPreview" type="text" readonly />
+          </label>
+          <label>
+            Body
+            <textarea id="bodyPreview" rows="14" readonly></textarea>
+          </label>
+        </div>
+      </details>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
